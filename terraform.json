@@ -2,7 +2,11 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Terraform preset",
   "terraform": {
-    "enabled": true
+    "enabled": true,
+    "lockFileMaintenance": {
+      "description": "一時的に無効化: HashiCorp のリリース署名鍵流出の報告を受けて (https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk)。脅威が解消したら revert する。",
+      "enabled": false
+    }
   },
   "customManagers": [
     {
