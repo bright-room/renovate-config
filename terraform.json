@@ -20,8 +20,13 @@
   ],
   "packageRules": [
     {
-      "description": "一時的に無効化: HashiCorp のリリース署名鍵流出の報告を受けて (https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk)。脅威が解消したら revert する。",
-      "matchPackageNames": ["hashicorp/terraform", "integrations/github"],
+      "description": "一時的に無効化: HashiCorp の CI 侵害 (HCSEC-2026-64、https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) を受けて、terraform 本体と hashicorp/* のプロバイダ (helm・kubernetes など)、integrations/github の更新を止める。HashiCorp が調査の完了を告げたら revert する。",
+      "matchPackageNames": ["hashicorp/**", "integrations/github"],
+      "enabled": false
+    },
+    {
+      "description": "一時的に無効化: 同じ件 (HCSEC-2026-64) で Terraform Registry の同期用トークンも盗まれたと報じられている。Registry は HashiCorp が運営し、ほかの会社の provider もここから配られるので、調査が終わるまですべての provider の更新を止める。HashiCorp が調査の完了を告げたら revert する。",
+      "matchDatasources": ["terraform-provider"],
       "enabled": false
     }
   ]
