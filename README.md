@@ -31,7 +31,7 @@ Multi-language repositories (e.g. Tauri apps, monorepos) extend every applicable
 | `python` | `python.json` | Groups non-major Python package updates |
 | `rust` | `rust.json` | Groups non-major cargo updates and Tauri updates |
 | `typescript` | `typescript.json` | Pins npm dependency versions, `pnpmDedupe`, groups TypeScript/@types, React, Testing Library, Vite/Vitest, Electron |
-| `terraform` | `terraform.json` | Tracks `terraform_version` in GitHub workflow files. Temporarily disables Terraform lock file maintenance and updates of `hashicorp/**` and `integrations/github` (HCSEC-2026-64) |
+| `terraform` | `terraform.json` | Tracks `terraform_version` in GitHub workflow files. Temporarily disables Terraform lock file maintenance and updates of `hashicorp/**`, `integrations/github` and every Terraform provider (HCSEC-2026-64) |
 
 Framework-specific rules (Spring Boot, React, Electron, Tauri) live inside the relevant language
 preset: grouping rules only take effect when the matching packages are present, so repositories
