@@ -23,6 +23,7 @@
     "schedule": ["before 9am on saturday"]
   },
   "automerge": true,
+  "rebaseWhen": "conflicted",
   "packageRules": [
     {
       "description": "Raise npm to the same 7-day minimum release age (`config:best-practices` extends `security:minimumReleaseAgeNpm`, which sets npm to 3 days). Narrow `updateTypes` so the exemptions for lock file maintenance, pin and bump are not overridden",
