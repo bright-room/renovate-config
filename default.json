@@ -9,18 +9,19 @@
     "**/bower_components/**"
   ],
   "timezone": "Asia/Tokyo",
-  "schedule": ["before 9am on saturday"],
+  "schedule": ["on saturday"],
+  "updateNotScheduled": false,
   "labels": ["Kind: Dependencies"],
   "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
-  "separateMinorPatch": true,
+  "separateMinorPatch": false,
   "mise": {
     "enabled": true
   },
   "minimumReleaseAge": "7 days",
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 9am on saturday"]
+    "schedule": ["on saturday"]
   },
   "automerge": true,
   "rebaseWhen": "conflicted",
@@ -39,6 +40,12 @@
     {
       "matchManagers": ["github-actions"],
       "automerge": true
+    },
+    {
+      "description": "Group non-major updates of everything pinned in GitHub workflow files (actions, mise, zizmor, gitleaks, actionlint, ...) into a single PR to save CI usage",
+      "matchFileNames": [".github/workflows/**"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "github workflows"
     }
   ],
   "customManagers": [
